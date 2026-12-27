@@ -1,0 +1,11 @@
+{
+  "pages": ["pages/cover/index", "pages/diary/index"],
+  "window": {
+    "navigationBarTitleText": "四象限日记本",
+    "navigationBarBackgroundColor": "#f7f3ea",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f3ea"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

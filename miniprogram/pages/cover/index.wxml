@@ -1,0 +1,13 @@
+<view class="page {{themeClass}}">
+  <view class="cover-area">
+    <view class="book {{opening ? 'opening' : ''}}" bindtap="onBookTap">
+      <view class="book-spine"></view>
+      <view class="book-cover">
+        <view class="book-year">{{yearMonth}}</view>
+        <view class="book-title">四象限日记本</view>
+        <view class="book-days">{{daysText}}</view>
+        <view class="book-hint">轻轻翻开，记下今天</view>
+      </view>
+    </view>
+  </view>
+</view>

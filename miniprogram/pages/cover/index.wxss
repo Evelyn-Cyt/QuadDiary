@@ -1,0 +1,83 @@
+/**
+ * 封面页样式 [SPEC S-01 / C-03 / P-02 / A2-01]
+ * M2 D4：开书 CSS 3D 动效（rotateY + 阴影过渡，300ms，与 open-book.ts OPEN_BOOK_MS 一致）
+ */
+.page {
+  min-height: 100vh;
+  background-color: var(--theme-bg, #f7f3ea);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 48rpx;
+  transition: background-color 0.3s ease;
+}
+
+.cover-area {
+  width: 100%;
+  max-width: 640rpx;
+  /* CSS 3D 透视容器（C-03：rotateY + 阴影） */
+  perspective: 1800rpx;
+}
+
+.book {
+  position: relative;
+  height: 880rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 24rpx 60rpx rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+  transform-origin: left center;
+  transition: transform 0.3s ease-in, box-shadow 0.3s ease-in;
+}
+
+/* 开书：封面绕左脊 3D 翻起，阴影随之变浅（300ms，P-02） */
+.book.opening {
+  transform: rotateY(-150deg);
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.book-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 26rpx;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.book-cover {
+  height: 100%;
+  background: var(--theme-card, #fffdf8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96rpx 56rpx 72rpx;
+  box-sizing: border-box;
+}
+
+.book-year {
+  font-size: 28rpx;
+  color: var(--theme-accent, #8a7a5c);
+  letter-spacing: 4rpx;
+}
+
+.book-title {
+  margin-top: 200rpx;
+  font-size: 56rpx;
+  font-weight: 600;
+  color: #4a4237;
+  letter-spacing: 10rpx;
+}
+
+.book-days {
+  margin-top: 44rpx;
+  font-size: 30rpx;
+  color: #6f6455;
+}
+
+.book-hint {
+  margin-top: auto;
+  font-size: 26rpx;
+  color: #a89a82;
+  letter-spacing: 2rpx;
+}

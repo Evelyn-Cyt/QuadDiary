@@ -8,6 +8,10 @@ venv/
 # Node / 小程序
 node_modules/
 miniprogram_npm/
+.jest-cache/
+coverage/
+*.log
+*.tsbuildinfo
 
 # 环境与密钥
 .env
@@ -17,6 +21,13 @@ miniprogram_npm/
 # IDE
 .idea/
 .vscode/
+
+# 微信开发者工具私有配置（官方规范：不入库）
+project.private.config.json
+
+# 开发调试产物（调试日志/截图）
+debuglog/
+.screenshots/
 
 # 根目录需求文档（不入库）
 /*.md
