@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "quadrant-editor": "/components/quadrant-editor/index"
+  }
+}

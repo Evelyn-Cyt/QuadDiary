@@ -1,0 +1,9 @@
+{
+  "name": "diary-seal",
+  "version": "1.0.0",
+  "description": "QuadDiary 今日封存云函数（SPEC §6.4：hasContent 校验 → 幂等短路 → \\n 拼接复核 → sealed:true）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

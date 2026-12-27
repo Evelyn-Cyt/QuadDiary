@@ -1,0 +1,66 @@
+<!-- M02 四象限主视图 [SPEC S-02 / S-03 / §2.1.1 / A2-02~03 / A2-06~09] -->
+<view class="page {{themeClass}} {{closing || sealPhase === 'closing' ? 'closing' : ''}}">
+  <!-- 顶部月份书签栏（S-02：M2 展示书签标题；月历抽屉属 M3） -->
+  <view class="bookmark-bar">
+    <view class="bookmark">
+      <text class="bookmark-text">{{bookmarkTitle}}</text>
+      <text class="bookmark-arrow">▾</text>
+    </view>
+  </view>
+
+  <!-- 2×2 四象限网格 -->
+  <view class="grid">
+    <view
+      wx:for="{{quadrantViews}}"
+      wx:key="index"
+      class="card card-{{item.index}}"
+      data-index="{{item.index}}"
+      bindtap="onCardTap"
+    >
+      <view class="card-head">
+        <text class="card-title">{{item.title}}</text>
+        <text wx:if="{{item.risky}}" class="risky-badge">含敏感内容未保存</text>
+      </view>
+      <view class="card-body">
+        <text wx:if="{{!item.empty}}" class="card-content">{{item.content}}</text>
+        <text wx:else class="card-empty">{{item.emptyText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 当日日期印章（S-02：sealed 时右下角显示，A2-09） -->
+  <view wx:if="{{sealed}}" class="stamp">{{stampText}}</view>
+
+  <!-- 底部操作栏双态（S-03） -->
+  <view class="footer">
+    <button
+      wx:if="{{!sealed}}"
+      class="action-btn {{hasAnyContent && !sealing ? 'active' : 'disabled'}}"
+      loading="{{sealing}}"
+      disabled="{{sealing}}"
+      bindtap="onSealTap"
+    >今日封存</button>
+    <button wx:else class="action-btn active" bindtap="onCloseTap">合上日记本</button>
+  </view>
+
+  <!-- 象限编辑器弹层（§6.9 事件契约） -->
+  <quadrant-editor
+    visible="{{editorVisible}}"
+    index="{{editorIndex}}"
+    title="{{editorTitle}}"
+    target-date="{{targetDate}}"
+    initial-content="{{editorContent}}"
+    initial-state="{{editorState}}"
+    bind:finish="onEditorFinish"
+  />
+
+  <!-- 封存仪式动效层：自盖章起 850ms 全屏交互锁（A2-08） -->
+  <view
+    wx:if="{{sealPhase === 'stamped' || sealPhase === 'paused' || sealPhase === 'closing'}}"
+    class="seal-lock"
+    catchtap="noop"
+    catchtouchmove="noop"
+  >
+    <view class="seal-stamp {{sealPhase}}">{{stampText}}</view>
+  </view>
+</view>

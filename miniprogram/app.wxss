@@ -1,0 +1,31 @@
+/**
+ * 全局样式基线 [SPEC D-05 / D-06]
+ * M1 仅落地四套主题的 CSS 变量基线（纯 CSS 实现）；本地平铺纹理资源于 M3 交付（DL-07）
+ */
+page {
+  background-color: #f7f3ea;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* 四套内置主题 CSS 变量基线（页面根节点挂 theme-<key> 类） */
+.theme-paper {
+  --theme-bg: #f7f3ea;
+  --theme-card: #fffdf8;
+  --theme-accent: #8a7a5c;
+}
+.theme-gray {
+  --theme-bg: #ececec;
+  --theme-card: #fafafa;
+  --theme-accent: #6f6f6f;
+}
+.theme-pink {
+  --theme-bg: #f9e8ec;
+  --theme-card: #fff8fa;
+  --theme-accent: #b0808f;
+}
+.theme-green {
+  --theme-bg: #e7f2e7;
+  --theme-card: #f7fcf7;
+  --theme-accent: #6f9077;
+}

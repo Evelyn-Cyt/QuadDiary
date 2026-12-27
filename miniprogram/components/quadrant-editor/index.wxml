@@ -1,0 +1,36 @@
+<!-- M03 象限编辑器弹层 [SPEC S-04 / §6.9 / A2-03~05 / A2-13] -->
+<view class="editor-mask {{visible ? 'show' : ''}}" catchtap="noop" catchtouchmove="noop">
+  <view class="editor-panel {{visible && !closing ? 'open' : ''}}">
+    <!-- 顶部拖拽区（A2-05：起点位于顶部拖拽区下扫收起；正文区不绑手势，保留原生滚动） -->
+    <view class="drag-zone" bindtouchstart="onDragStart" bindtouchmove="onDragMove">
+      <view class="drag-bar"></view>
+      <view class="drag-row">
+        <text class="editor-title">{{title}}</text>
+        <view class="editor-meta">
+          <text class="editor-date">{{targetDate}}</text>
+          <text wx:if="{{stateLabel}}" class="editor-state">{{stateLabel}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 正文输入区（纯文本 ≤500 字，A2-04；adjust-position 默认推起避免键盘遮挡） -->
+    <textarea
+      class="editor-input"
+      value="{{content}}"
+      maxlength="{{500}}"
+      focus="{{focus}}"
+      bindinput="onInput"
+      placeholder="写点什么吧…"
+      disable-default-padding="{{true}}"
+      cursor-spacing="24"
+    />
+
+    <!-- C-04/X-03（A2-13）：底部图片工具栏与预览区占位容器存在但 P0 不渲染（imageEnabledQuadrants=[]） -->
+    <view class="img-toolbar-placeholder"></view>
+
+    <view class="editor-footer">
+      <text class="editor-count">{{count}}</text>
+      <button class="finish-btn" bindtap="onFinishTap">完成</button>
+    </view>
+  </view>
+</view>

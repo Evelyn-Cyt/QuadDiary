@@ -1,0 +1,9 @@
+{
+  "name": "diary-save",
+  "version": "1.0.0",
+  "main": "index.js",
+  "description": "单象限内容写入（创建/更新）、内容安全检测、hasContent 重算、sealed 清空联动 [SPEC §6.3]",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

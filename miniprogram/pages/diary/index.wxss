@@ -1,0 +1,211 @@
+/**
+ * 四象限日记页样式 [SPEC S-02 / S-03 / P-04 / C-07 / A2-02 / A2-03 / A2-08 / A2-09 / A2-11]
+ */
+
+.page {
+  min-height: 100vh;
+  background-color: var(--theme-bg, #f7f3ea);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s ease;
+  overflow: hidden;
+}
+
+/* 合书动画（S-03/A2-09：300ms，与 index.ts CLOSE_BOOK_MS 一致） */
+.page.closing {
+  transform: perspective(1800rpx) rotateY(35deg);
+  transform-origin: left center;
+  opacity: 0.15;
+  transition: transform 0.3s ease-in, opacity 0.3s ease-in;
+}
+
+/* ---- 顶部月份书签栏（S-02） ---- */
+.bookmark-bar {
+  display: flex;
+  justify-content: center;
+  padding: 24rpx 0 8rpx;
+}
+
+.bookmark {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 40rpx;
+  background: var(--theme-card, #fffdf8);
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.bookmark-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4a4237;
+}
+
+.bookmark-arrow {
+  font-size: 24rpx;
+  color: var(--theme-accent, #8a7a5c);
+}
+
+/* ---- 2×2 四象限网格 ---- */
+.grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 20rpx;
+  padding: 20rpx 24rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--theme-card, #fffdf8);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--theme-accent, #8a7a5c);
+}
+
+/* risky 敏感提示角标（A2-02） */
+.risky-badge {
+  flex-shrink: 0;
+  font-size: 20rpx;
+  color: #b45858;
+  background: rgba(180, 88, 88, 0.1);
+  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+}
+
+.card-body {
+  flex: 1;
+  margin-top: 16rpx;
+  overflow: hidden;
+}
+
+/* 卡片正文：超 4 行截断（P-04/A2-03：-webkit-line-clamp: 4） */
+.card-content {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #4a4237;
+  word-break: break-all;
+}
+
+/* 空态引导文案（§2.1.1 逐字） */
+.card-empty {
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #b3a892;
+}
+
+/* ---- 当日日期印章（A2-09） ---- */
+.stamp {
+  position: fixed;
+  right: 36rpx;
+  bottom: calc(160rpx + env(safe-area-inset-bottom));
+  width: 132rpx;
+  height: 132rpx;
+  border: 4rpx solid #c2705a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c2705a;
+  font-size: 26rpx;
+  font-weight: 600;
+  transform: rotate(-12deg);
+  opacity: 0.85;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+/* ---- 底部操作栏（S-03 双态 + C-07 安全区适配 A2-11） ---- */
+.footer {
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.action-btn {
+  margin: 0;
+  width: 100%;
+  height: 92rpx;
+  line-height: 92rpx;
+  font-size: 32rpx;
+  border-radius: 46rpx;
+  border: none;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.action-btn.active {
+  color: #fffdf8;
+  background: var(--theme-accent, #8a7a5c);
+}
+
+.action-btn.disabled {
+  color: #b3a892;
+  background: rgba(138, 122, 92, 0.16);
+}
+
+/* ---- 封存仪式动效层（S-06 / P-03 / A2-08） ---- */
+.seal-lock {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.18);
+  z-index: 200;
+}
+
+/* 盖章动效：stamped 250ms 落章 → paused 停驻 → closing 随页面合书 */
+.seal-stamp {
+  position: absolute;
+  right: 36rpx;
+  bottom: calc(160rpx + env(safe-area-inset-bottom));
+  width: 132rpx;
+  height: 132rpx;
+  border: 6rpx solid #c2705a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c2705a;
+  font-size: 28rpx;
+  font-weight: 600;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: scale(2.4) rotate(12deg);
+}
+
+.seal-stamp.stamped {
+  opacity: 0.9;
+  transform: scale(1) rotate(-12deg);
+  transition: transform 0.25s ease-in, opacity 0.25s ease-in;
+}
+
+.seal-stamp.paused {
+  opacity: 0.9;
+  transform: scale(1) rotate(-12deg);
+}
